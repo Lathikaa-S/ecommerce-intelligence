@@ -1,0 +1,117 @@
+{
+  "selected_model": "logistic_regression",
+  "threshold": 0.65,
+  "features": [
+    "merchandise_value",
+    "freight_value",
+    "item_count",
+    "seller_count",
+    "mean_product_weight_g",
+    "promised_days",
+    "purchase_weekday",
+    "purchase_hour",
+    "purchase_month_number",
+    "customer_state",
+    "primary_seller_state",
+    "primary_category"
+  ],
+  "prediction_time": "Checkout, assuming item, seller, freight, and promised-date data are available",
+  "eligible_orders": 96470,
+  "excluded_orders": 2971,
+  "validation_start": "2018-04-15 20:17:11",
+  "test_start": "2018-06-21 08:41:07",
+  "split_rows": {
+    "train": 64429,
+    "validation": 12541,
+    "test": 14471
+  },
+  "excluded_for_label_availability": 5029,
+  "validation_experiments": {
+    "logistic_regression": {
+      "threshold": 0.65,
+      "rows": 12541,
+      "late_rate": 0.042819551869866836,
+      "average_precision": 0.10512749362015009,
+      "roc_auc": 0.7431082097401425,
+      "precision": 0.13646532438478748,
+      "recall": 0.3407821229050279,
+      "f1": 0.19488817891373802,
+      "confusion_matrix": [
+        [
+          10846,
+          1158
+        ],
+        [
+          354,
+          183
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "threshold": 0.05,
+      "rows": 12541,
+      "late_rate": 0.042819551869866836,
+      "average_precision": 0.09836498354773165,
+      "roc_auc": 0.7129457778505861,
+      "precision": 0.10547045951859957,
+      "recall": 0.44878957169459965,
+      "f1": 0.1708008504606662,
+      "confusion_matrix": [
+        [
+          9960,
+          2044
+        ],
+        [
+          296,
+          241
+        ]
+      ]
+    }
+  },
+  "test": {
+    "rows": 14471,
+    "late_rate": 0.04284430930827172,
+    "average_precision": 0.07992726013648072,
+    "roc_auc": 0.6588195565243921,
+    "precision": 0.06673881673881674,
+    "recall": 0.29838709677419356,
+    "f1": 0.10908018867924528,
+    "confusion_matrix": [
+      [
+        11264,
+        2587
+      ],
+      [
+        435,
+        185
+      ]
+    ]
+  },
+  "baseline_test": {
+    "rows": 14471,
+    "late_rate": 0.04284430930827172,
+    "average_precision": 0.04284430930827172,
+    "roc_auc": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "confusion_matrix": [
+      [
+        13851,
+        0
+      ],
+      [
+        620,
+        0
+      ]
+    ]
+  },
+  "limitations": [
+    "Historical Brazilian marketplace data from 2016\u20132018; no evidence of current-world performance.",
+    "Only delivered orders with known, valid dates are modeled. Canceled and unresolved orders are excluded.",
+    "Risk scores are not externally calibrated probabilities.",
+    "Training and validation exclude deliveries not yet observed at the next cutoff; this can favor shorter deliveries.",
+    "End-of-dataset incomplete outcomes can bias the holdout.",
+    "No live integration or measured business impact; monitor and validate before operational use."
+  ]
+}

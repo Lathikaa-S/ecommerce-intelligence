@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ecommerce_intelligence_portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio_local
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - portfolio_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d ecommerce_intelligence_portfolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  portfolio_pg:

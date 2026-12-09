@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "before": {
+    "rows": "99441",
+    "unique_orders": "99441",
+    "sales": "13591643.70"
+  },
+  "after": {
+    "rows": "99441",
+    "unique_orders": "99441",
+    "sales": "13591643.70"
+  },
+  "check": "Identical source snapshot rebuild preserves order counts, distinct IDs and item sales total."
+}
