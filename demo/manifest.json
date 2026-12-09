@@ -1,0 +1,24 @@
+{
+  "exported_at_utc": "2026-12-09T06:57:14.561718+00:00",
+  "orders": 99441,
+  "items": 112650,
+  "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+  "attribution": "Olist and contributors",
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "description": "Read-only noncommercial educational snapshot derived by aggregating Olist source data. No live incoming orders.",
+  "files": {
+    "orders.parquet": {
+      "bytes": 5761489,
+      "sha256": "de5f55a226024029b13baa1afd8d68089fe4c6e5edd76ca4c759e1c234b0809a"
+    },
+    "items.parquet": {
+      "bytes": 3406268,
+      "sha256": "dab8faed80099471c3279c1bf5fbd36a0783b8cf4e8117316ccbe471e7e65bba"
+    },
+    "delivery_risk.joblib": {
+      "bytes": 7978,
+      "sha256": "988b876e633bc3ee56a03828d738cb8c0cc71563905129e53d33ff41f1909183"
+    }
+  }
+}

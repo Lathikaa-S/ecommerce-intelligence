@@ -4,6 +4,20 @@ A data portfolio project combining a validated PostgreSQL pipeline, SQL business
 
 **Stack:** Python · pandas · PostgreSQL · SQLAlchemy · scikit-learn · Plotly · Streamlit · pytest
 
+## Public demo and deployment
+
+The `streamlit_app.py` entrypoint runs a read-only historical snapshot, including working dashboard filters and the trained prediction model. It requires no database credentials. `app.py` uses PostgreSQL locally; automatic mode can fall back to the snapshot only when no database URL was explicitly configured. Set `DATA_SOURCE=postgres` to require PostgreSQL.
+
+Deploy on Streamlit Community Cloud with repository `Lathikaa-S/ecommerce-intelligence`, branch `main`, entrypoint `streamlit_app.py`, and Python **3.14** in Advanced settings. No secrets are needed for the public demo. The public host serves derived Parquet assets under the Olist source license; it does not run a live PostgreSQL service or ingest new orders.
+
+To run the public version locally:
+
+```bash
+./.venv/bin/python3 -m streamlit run streamlit_app.py
+```
+
+After rebuilding data and the model, refresh published assets with `./.venv/bin/python3 -m src.export_demo`. Then commit and push the changes.
+
 ## Run locally
 
 ```bash
