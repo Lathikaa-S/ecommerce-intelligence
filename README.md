@@ -1,5 +1,7 @@
 # E-commerce Sales & Delivery Intelligence
 
+**[Live demo](https://lathika-commerce-intelligence.streamlit.app/) · [GitHub repository](https://github.com/Lathikaa-S/ecommerce-intelligence)**
+
 A data portfolio project combining a validated PostgreSQL pipeline, SQL business analysis, an interactive Streamlit dashboard and a chronological delivery-risk experiment.
 
 **Stack:** Python · pandas · PostgreSQL · SQLAlchemy · scikit-learn · Plotly · Streamlit · pytest

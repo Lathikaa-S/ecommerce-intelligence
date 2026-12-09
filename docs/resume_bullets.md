@@ -17,4 +17,4 @@ Choose two or three bullets based on the job. Review the implementation before c
 - Compared logistic regression and gradient boosting for late-delivery classification using checkout-time features, chronological validation and a 14,471-order holdout.
 - Achieved holdout average precision of 0.080 against a 0.043 prior-only baseline; documented precision/recall tradeoffs, uncalibrated scores and historical-data limitations.
 
-Do not substitute accuracy for average precision. This is a local portfolio project, not production employment or a proven business intervention. GitHub and live links should be added only after publication.
+Do not substitute accuracy for average precision. This is a local portfolio project, not production employment or a proven business intervention. GitHub: https://github.com/Lathikaa-S/ecommerce-intelligence · Live demo: https://lathika-commerce-intelligence.streamlit.app/

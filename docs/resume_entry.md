@@ -6,7 +6,7 @@
 
 GitHub: https://github.com/Lathikaa-S/ecommerce-intelligence
 
-Live demo: Add the verified public Streamlit URL after deployment. Do not use a localhost URL.
+Live demo: https://lathika-commerce-intelligence.streamlit.app/
 
 - Built an ETL pipeline to validate and integrate nine e-commerce datasets into PostgreSQL, producing a one-row-per-order analytical table for 99,441 orders.
 - Developed an interactive Streamlit dashboard with SQL-based sales analysis, customer-state and category filters, delivery KPIs and CSV exports; analyzed BRL 13.22 million in delivered merchandise sales.
