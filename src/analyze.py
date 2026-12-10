@@ -1,5 +1,5 @@
 """Export reproducible SQL results and a concise business findings report."""
-import json
+
 import pandas as pd
 from sqlalchemy import text
 from src.config import engine, REPORTS, ensure_directories
@@ -19,28 +19,31 @@ QUERIES = {
         FROM commerce.order_mart""",
 }
 
+
 def main():
     ensure_directories()
     db = engine()
     with db.connect() as conn:
-        frames = {name: pd.read_sql(text(query), conn) for name, query in QUERIES.items()}
+        frames = {}
+        for name, query in QUERIES.items():
+            frames[name] = pd.read_sql(text(query), conn)
     db.dispose()
     for name, frame in frames.items():
         frame.to_csv(REPORTS / f"{name}.csv", index=False)
-    o = frames["overview"].iloc[0]
-    top = frames["category_sales"].iloc[0]
+    overview = frames["overview"].iloc[0]
+    top_category = frames["category_sales"].iloc[0]
     states = frames["state_delivery"].query("known_outcomes >= 500")
-    highest = states.iloc[0]
+    highest_delay_state = states.iloc[0]
     report = f"""# Business findings
 
 Computed from the full local Olist snapshot using PostgreSQL. Currency: Brazilian real (BRL).
 
-- {int(o.total_orders):,} total orders; {int(o.delivered_orders):,} delivered.
-- Delivered merchandise sales: BRL {o.merchandise_sales:,.2f}. This excludes freight, canceled and undelivered orders and is not net profit.
-- Average delivered merchandise order value: BRL {o.average_order_value:,.2f}.
-- Late rate among delivered orders with known outcomes: {o.late_pct:.2f}%. Late means arrival on a calendar day after the promised date.
-- Largest category by delivered item sales: **{top.category}**, BRL {top.merchandise_sales:,.2f}.
-- Among states with at least 500 known outcomes, **{highest.customer_state}** has the highest observed late rate ({highest.late_pct:.2f}%, {int(highest.known_outcomes):,} known outcomes).
+- {int(overview.total_orders):,} total orders; {int(overview.delivered_orders):,} delivered.
+- Delivered merchandise sales: BRL {overview.merchandise_sales:,.2f}. This excludes freight, canceled and undelivered orders and is not net profit.
+- Average delivered merchandise order value: BRL {overview.average_order_value:,.2f}.
+- Late rate among delivered orders with known outcomes: {overview.late_pct:.2f}%. Late means arrival on a calendar day after the promised date.
+- Largest category by delivered item sales: **{top_category.category}**, BRL {top_category.merchandise_sales:,.2f}.
+- Among states with at least 500 known outcomes, **{highest_delay_state.customer_state}** has the highest observed late rate ({highest_delay_state.late_pct:.2f}%, {int(highest_delay_state.known_outcomes):,} known outcomes).
 
 ## Suggested decisions to investigate
 
@@ -54,6 +57,7 @@ This is historical observational data, not a current operational feed. Boundary 
 """
     (REPORTS / "business_findings.md").write_text(report)
     print(report)
+
 
 if __name__ == "__main__":
     main()

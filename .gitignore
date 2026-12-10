@@ -10,6 +10,7 @@ reports/*.csv
 .pytest_cache/
 .coverage
 *.pyc
+learning-notes/
 
 !data/raw/.gitkeep
 !data/processed/.gitkeep

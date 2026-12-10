@@ -1,4 +1,5 @@
 """Shared paths and environment configuration."""
+
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -12,8 +13,15 @@ REPORTS = ROOT / "reports"
 MODELS = ROOT / "models"
 SCHEMA = "commerce"
 
+
 def engine():
-    return create_engine(os.getenv("DATABASE_URL", "postgresql+psycopg:///ecommerce_intelligence_portfolio"), pool_pre_ping=True)
+    return create_engine(
+        os.getenv(
+            "DATABASE_URL", "postgresql+psycopg:///ecommerce_intelligence_portfolio"
+        ),
+        pool_pre_ping=True,
+    )
+
 
 def ensure_directories():
     for folder in (PROCESSED, REPORTS, MODELS, ROOT / "logs"):

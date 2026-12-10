@@ -1,4 +1,5 @@
 """Public-host entrypoint: use the validated read-only snapshot, no DB credentials."""
+
 import os
 import runpy
 from pathlib import Path
